@@ -78,8 +78,7 @@ github/
 ├── checkpoints/
 │   └── best_latentmlp.pt          # CANONICAL manuscript Stage-2 inversion model
 ├── case/                          # SolarDB visualisation outputs (see case/README.md)
-│   ├── solardb_*_combined.png     #   reconstruction + temperature-slice figures
-│   └── solardb_*_demcurve.png     #   1-D DEM curves
+│   └── solardb_*_combined.png     #   reconstruction + temperature-slice figures
 ├── requirements.txt
 └── README.md
 ```
