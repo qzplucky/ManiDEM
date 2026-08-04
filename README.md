@@ -34,17 +34,6 @@ two stages:
   differentiable CHIANTI forward model.  The loss is **pure AIA reconstruction L1**
   in log-intensity space — **no DEM labels, no hand-chosen regulariser tuning**.
 
-This is summarised by the equations (also in the manuscript):
-
-
-\mathcal L_{\rm VAE} = \mathbb E_{q_\phi(\mathbf z\mid\ell)}
-  \big\lVert D(\mathbf z)-\ell\big\rVert_1
-  + \beta\,\mathrm{KL}\!\big(q_\phi(\mathbf z\mid\ell)\,\|\,\mathcal N(0,I)\big),
-
-with a Gaussian encoder and the reparameterisation trick
-$ \mathbf z = \boldsymbol\mu + \boldsymbol\sigma\odot\boldsymbol\varepsilon,\;
-\boldsymbol\varepsilon\sim\mathcal N(\mathbf 0,\mathbf I) $.
-
 ---
 
 ## 2. Directory layout
