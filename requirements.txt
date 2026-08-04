@@ -1,0 +1,25 @@
+# ManiDEM dependencies
+#  - Core training (train_stage2.py, gen_dem.py): torch + numpy + astropy + scipy.
+#  - Visualization (eval_solardb_combined.py): needs matplotlib, sunpy (for the
+#    official sdoaia* colour maps) and the H&K inversion chain, which requires
+#    tqdm + threadpoolctl.
+#  - fiasco + aiapy are ONLY needed to (re)build the CHIANTI temperature-response
+#    matrix R from scratch (physics.compute_response_matrix); the shipped
+#    response_cache/R_chianti_6b.npz already contains R and the core training
+#    loop never calls fiasco.
+
+# --- Core training ---
+torch>=2.0
+numpy>=1.24
+astropy>=5.0
+scipy>=1.10
+
+# --- SolarDB visualisation (temperature slices + reconstruction figure) ---
+matplotlib>=3.5
+sunpy>=4.0          # registers the official sdoaia* colour maps
+tqdm>=4.60          # used by the H&K regularised inversion (demmap_pos)
+threadpoolctl>=3.0  # used by the H&K regularised inversion (demmap_pos)
+
+# --- Optional: only needed to regenerate the CHIANTI response matrix R ---
+# fiasco>=0.8
+# aiapy>=0.12
