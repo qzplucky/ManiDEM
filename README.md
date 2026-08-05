@@ -6,7 +6,6 @@ unregularised DEM inversion *by construction*: the predicted DEM is constrained 
 a fixed, non-linear **smooth manifold** learned offline from synthetic DEMs, so no
 output can oscillate along `log T` regardless of the latent code.
 
-The method is described in detail in `ManiDEM.TEX` (the accompanying manuscript).
 This directory contains the **core training code** (network, configuration, data
 loading, Stage-1 VAE / Stage-2 inversion training) as a self-contained snapshot.
 
