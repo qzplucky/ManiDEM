@@ -126,22 +126,17 @@ matrix `R` of shape `(21, 6)`, computed from the curated ion list in
 `physics.compute_response_matrix`.  The core training loop reads it directly and
 never calls fiasco.
 
-### 4.2 External AIA observations (NOT included — must be provided)
+### 4.2 External AIA/SDO observations
 
-The Stage-2 training data are **real AIA observations**, supplied at runtime via
-four **required** CLI flags to `train_stage2.py` (`--qs-root`, `--mix-root`,
-`--fl-root`, `--solardb-root`).  No data are hard-coded in the source.
+The Stage-2 training data are **real AIA/SDO observations** in the **Level 1.5**
+(prepared/co-aligned, `aia.lev1`-format) data products.  Each frame is a full-disk
+image in the **six EUV bands** `94, 131, 171, 193, 211, 335 Å`, normalised with the
+shipped per-band log-intensity statistics (`stats_qs.json`, §2).
 
-| Flag | Example path (original machine) | Contents |
-|---|---|---|
-| `--qs-root` | `/home/zth24029/project/data/classified_aia_bands_fits` | Quiet-Sun 2021-02-18 (`0094-HR` layout) |
-| `--mix-root` | `/home/zth24029/project/data/classified_aia_fits` | Mixed 2024-05-15 (AR/flare) |
-| `--fl-root` | `/home/zth24029/project/data/aia_synoptic_20110905` | Flare day 2011-09-05 (`AIA*_{band}.fits`) |
-| `--solardb-root` | `/home/zth24029/project/BasisDEM/solardb_data` | Real AR cutouts (SHARP-CEA) |
-
-The two full-disk layouts are handled by `GenericDiskPatchDataset` (`{band}-HR`) and
-`FlatFlarePatchDataset` (`AIA*_{band}.fits`); the SolarDB cutouts by
-`data.SolarDBDEMDataset`.
+The data are supplied at runtime via four **required** CLI flags to
+`train_stage2.py` (`--qs-root`, `--mix-root`, `--fl-root`),
+pointing at your own quiet-Sun / active-region / flare / AR-cutout AIA directories.
+No data are hard-coded in the source.
 
 ---
 
