@@ -33,6 +33,18 @@ two stages:
   differentiable CHIANTI forward model.  The loss is **pure AIA reconstruction L1**
   in log-intensity space — **no DEM labels, no hand-chosen regulariser tuning**.
 
+This is summarised by the equations:
+
+$$
+\mathcal L_{\rm VAE} = \mathbb E_{q_\phi(\mathbf z\mid\ell)}
+  \big\lVert D(\mathbf z)-\ell\big\rVert_1
+  + \beta\,\mathrm{KL}\!\big(q_\phi(\mathbf z\mid\ell)\,\|\,\mathcal N(0,I)\big),
+$$
+
+with a Gaussian encoder and the reparameterisation trick
+$ \mathbf z = \boldsymbol\mu + \boldsymbol\sigma\odot\boldsymbol\varepsilon,\;
+\boldsymbol\varepsilon\sim\mathcal N(\mathbf 0,\mathbf I) $.
+
 ---
 
 ## 2. Directory layout
@@ -62,9 +74,9 @@ github/
 ├── stats_qs.json                  # per-band log10(DN/s) mean/std (input normalisation)
 ├── basis/                         # frozen RBF decoders
 │   ├── dem_decoder_d8r.pt         #   Stage-1 example (hidden=64)
-│   └── dem_decoder_n16_w0.45.pt   #   CANONICAL manuscript decoder (hidden=128)
+│   └── dem_decoder_n16_w0.45.pt   #   CANONICAL decoder (hidden=128)
 ├── checkpoints/
-│   └── best_latentmlp.pt          # CANONICAL manuscript Stage-2 inversion model
+│   └── best_latentmlp.pt          # CANONICAL Stage-2 inversion model
 ├── case/                          # SolarDB visualisation outputs (see case/README.md)
 │   └── solardb_*_combined.png     #   reconstruction + temperature-slice figures
 ├── requirements.txt
@@ -262,11 +274,10 @@ and reproduction notes in `case/README.md`.
 
 * **Latent dimension vs smoothness.**  The latent `d` sets the *capacity* of the
   `z → coefficient` map; the *smoothness* is fixed entirely by the RBF bump grid
-  `(n_rbf, width)`.  In the manuscript `d=8`, `n_rbf=16`, `width=0.45` for the
-  deployed model.
+  `(n_rbf, width)`.  The deployed model uses `d=8`, `n_rbf=16`, `width=0.45`.
 * **Decoder variants.**  `basis/dem_decoder_d8r.pt` in this snapshot is `n_rbf=16,
-  width=0.45, hidden=64`.  A canonical manuscript decoder with `hidden=128` is used
-  in the published model (`复核/core/mod/dem_decoder_n16_w0.45.pt` in the parent
+  width=0.45, hidden=64`.  A canonical decoder with `hidden=128` is used in the
+  published model (`复核/core/mod/dem_decoder_n16_w0.45.pt` in the parent
   repo); pass `--decoder <path>` to `train_stage2.py` to use it.  The Stage-1 training
   code (`gen_dem.py --hidden 128 --n-rbf 16 --rbf-width 0.45`) reproduces it.
 * **Naive baseline.**  `NaivePixelMLP` + `naive_iter_loss` provide the
@@ -274,14 +285,9 @@ and reproduction notes in `case/README.md`.
 
 ---
 
-## 8. Reproducing the manuscript numbers
+## 8. Reproducing the canonical model
 
-The manuscript tables/figures are produced by the evaluation scripts in the parent
-repository (`ManiDEM/ManiDEM/eval/`, README-mapped to each `tab:`/`fig:`).  This
-`github/` directory contains only the **training** core.  See `ManiDEM.TEX` for the
-full method and results.
-
-The canonical paper model uses **N16 W0.45** (`hidden=128`):
+The canonical model uses **N16 W0.45** (`hidden=128`):
 ```bash
 # from the github/ directory
 # Stage 1 -> canonical decoder
@@ -303,8 +309,7 @@ python core/train_stage2.py \
 
 ## 9. Pre-trained models (shipped in this repo)
 
-The canonical manuscript weights are included, so you can run inference without
-re-training:
+The canonical weights are included, so you can run inference without re-training:
 
 | File | Model | Description |
 |---|---|---|
@@ -312,7 +317,7 @@ re-training:
 | `basis/dem_decoder_n16_w0.45.pt` | frozen RBF `DEMDecoder` (hidden=128) | **canonical frozen smooth manifold** (n_rbf=16, width=0.45). |
 | `basis/dem_decoder_d8r.pt` | frozen RBF `DEMDecoder` (hidden=64) | example/no-augment decoder used by the default `train_stage2.py`. |
 
-They pair as: `best_latentmlp.pt` + `dem_decoder_n16_w0.45.pt` = the manuscript model.
+They pair as: `best_latentmlp.pt` + `dem_decoder_n16_w0.45.pt` = the canonical model.
 Loading the pair (verified):
 
 ```python
@@ -346,8 +351,4 @@ model.eval()
   (the top-level `eval_*.py` scripts add it automatically; training commands run
   from the `github/` directory as shown in §5 / §6).
 * The pre-trained models are from the original training environment and are
-  provided as-is for inference/reproduction of the manuscript numbers.
-
-## 11. Citation
-
-If you use ManiDEM, please cite the accompanying manuscript.
+  provided as-is for inference and reproduction.
