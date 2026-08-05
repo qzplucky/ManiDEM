@@ -1,5 +1,27 @@
 # SolarDB event cases
 
+This directory collects the combined reconstruction + temperature-slice figures
+for a set of SolarDB active regions, produced by `../eval_solardb_combined.py`
+with the canonical ManiDEM model (`checkpoints/best_latentmlp.pt` +
+`basis/dem_decoder_n16_w0.45.pt`).
+
+此目录收集了一组 SolarDB 活动区的组合重建 + 温度切片图像，这些图像由
+`../eval_solardb_combined.py` 使用标准 ManiDEM 模型
+（`checkpoints/best_latentmlp.pt` + `basis/dem_decoder_n16_w0.45.pt`）生成。
+
+Each combined figure is a 5-row × 6-column panel:
+
+每张组合图都是一个 5 行 × 6 列的面板：
+
+- **rows 0–2** — the six AIA bands (94, 131, 171, 193, 211, 335 Å): observed /
+  ManiDEM reconstruction / H&K reconstruction.
+- 第 0–2 行 — 六个 AIA 波段（94、131、171、193、211、335 埃）：观测值 / ManiDEM 重建 / H&K 重建。
+- **rows 3–4** — Total EM + per-`logT` temperature-slice maps (ManiDEM / H&K).
+- 第 3–4 行 — 总发射量（EM）+ 每 `logT` 温度切片图（ManiDEM / H&K）。
+- A **green contour** marks the connected bright region used for the 1-D DEM
+  average and the event metrics.
+- 一条绿色轮廓线标记了用于一维 DEM 平均值和事件指标的相连亮区。
+
 ## Interpreting the metrics
 
 - **Tpeak / EM** — integrated DEM diagnostics (mean over the bright-region mask);
