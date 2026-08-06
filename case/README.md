@@ -35,7 +35,7 @@ python eval_solardb_combined.py \
     --device cuda:0 --outdir case
 ```
 
-## AR12192 (2014-10-24 21:07)
+## AR12192 (2014-10-24 21:07 UT)
 
 ![AR12192 combined](solardb_AR12192_2014_10_24_2107_combined.png)
 
@@ -47,7 +47,7 @@ python eval_solardb_combined.py \
 
 ---
 
-## AR11877 (2013-10-24 00:21)
+## AR11877 (2013-10-24 00:21 UT)
 
 ![AR11877 combined](solardb_AR11877_2013_10_24_0021_combined.png)
 
@@ -59,7 +59,7 @@ python eval_solardb_combined.py \
 
 ---
 
-## AR11283 (2011-09-06 22:12)
+## AR11283 (2011-09-06 22:12 UT)
 
 ![AR11283 combined](solardb_AR11283_2011_09_06_2212_combined.png)
 
@@ -71,13 +71,13 @@ python eval_solardb_combined.py \
 
 ---
 
-## AR11302 (2011-09-25 04:31)
+## AR11302 (2011-09-25 04:31 UT)
 
 ![AR11302 combined](solardb_AR11302_combined.png)
 
 ---
 
-## AR11429 (2012-03-07 00:02)
+## AR11429 (2012-03-07 00:02 UT)
 
 ![AR11429 combined](solardb_AR11429_2012_03_07_0002_combined.png)
 
@@ -89,7 +89,7 @@ python eval_solardb_combined.py \
 
 ---
 
-## AR11515 (2012-07-04 09:47)
+## AR11515 (2012-07-04 09:47 UT)
 
 ![AR11515 combined](solardb_AR11515_2012_07_04_0947_combined.png)
 
